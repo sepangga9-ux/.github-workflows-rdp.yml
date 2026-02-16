@@ -250,58 +250,56 @@ jobs:
           Write-Host ""
           Write-Host "📄 CREATING OPTIMIZED RDP CONFIG..." -ForegroundColor Yellow
           
-          $rdpConfig = @"
-screen mode id:i:2
-use multimon:i:0
-desktopwidth:i:1024
-desktopheight:i:768
-session bpp:i:16
-winposstr:s:0,1,0,0,800,600
-compression:i:1
-keyboardhook:i:2
-audiocapturemode:i:0
-videoplaybackmode:i:1
-connection type:i:6
-networkautodetect:i:1
-bandwidthautodetect:i:1
-displayconnectionbar:i:1
-enableworkspacereconnect:i:0
-disable wallpaper:i:1
-allow font smoothing:i:0
-allow desktop composition:i:0
-disable full window drag:i:1
-disable menu anims:i:1
-disable themes:i:1
-disable cursor setting:i:1
-bitmapcachepersistenable:i:1
-full address:s:$env:TAILSCALE_IP
-audiomode:i:2
-redirectprinters:i:0
-redirectcomports:i:0
-redirectsmartcards:i:0
-redirectclipboard:i:1
-redirectposdevices:i:0
-autoreconnection enabled:i:1
-authentication level:i:0
-prompt for credentials:i:0
-negotiate security layer:i:0
-remoteapplicationmode:i:0
-alternate shell:s:
-shell working directory:s:
-gatewayhostname:s:
-gatewayusagemethod:i:4
-gatewaycredentialssource:i:4
-gatewayprofileusagemethod:i:0
-promptcredentialonce:i:0
-gatewaybrokeringtype:i:0
-use redirection server name:i:0
-rdgiskdcproxy:i:0
-kdcproxyname:s:
-"@
+          $rdpConfig = "screen mode id:i:2`r`n"
+          $rdpConfig += "use multimon:i:0`r`n"
+          $rdpConfig += "desktopwidth:i:1024`r`n"
+          $rdpConfig += "desktopheight:i:768`r`n"
+          $rdpConfig += "session bpp:i:16`r`n"
+          $rdpConfig += "winposstr:s:0,1,0,0,800,600`r`n"
+          $rdpConfig += "compression:i:1`r`n"
+          $rdpConfig += "keyboardhook:i:2`r`n"
+          $rdpConfig += "audiocapturemode:i:0`r`n"
+          $rdpConfig += "videoplaybackmode:i:1`r`n"
+          $rdpConfig += "connection type:i:6`r`n"
+          $rdpConfig += "networkautodetect:i:1`r`n"
+          $rdpConfig += "bandwidthautodetect:i:1`r`n"
+          $rdpConfig += "displayconnectionbar:i:1`r`n"
+          $rdpConfig += "enableworkspacereconnect:i:0`r`n"
+          $rdpConfig += "disable wallpaper:i:1`r`n"
+          $rdpConfig += "allow font smoothing:i:0`r`n"
+          $rdpConfig += "allow desktop composition:i:0`r`n"
+          $rdpConfig += "disable full window drag:i:1`r`n"
+          $rdpConfig += "disable menu anims:i:1`r`n"
+          $rdpConfig += "disable themes:i:1`r`n"
+          $rdpConfig += "disable cursor setting:i:1`r`n"
+          $rdpConfig += "bitmapcachepersistenable:i:1`r`n"
+          $rdpConfig += "full address:s:$env:TAILSCALE_IP`r`n"
+          $rdpConfig += "audiomode:i:2`r`n"
+          $rdpConfig += "redirectprinters:i:0`r`n"
+          $rdpConfig += "redirectcomports:i:0`r`n"
+          $rdpConfig += "redirectsmartcards:i:0`r`n"
+          $rdpConfig += "redirectclipboard:i:1`r`n"
+          $rdpConfig += "redirectposdevices:i:0`r`n"
+          $rdpConfig += "autoreconnection enabled:i:1`r`n"
+          $rdpConfig += "authentication level:i:0`r`n"
+          $rdpConfig += "prompt for credentials:i:0`r`n"
+          $rdpConfig += "negotiate security layer:i:0`r`n"
+          $rdpConfig += "remoteapplicationmode:i:0`r`n"
+          $rdpConfig += "alternate shell:s:`r`n"
+          $rdpConfig += "shell working directory:s:`r`n"
+          $rdpConfig += "gatewayhostname:s:`r`n"
+          $rdpConfig += "gatewayusagemethod:i:4`r`n"
+          $rdpConfig += "gatewaycredentialssource:i:4`r`n"
+          $rdpConfig += "gatewayprofileusagemethod:i:0`r`n"
+          $rdpConfig += "promptcredentialonce:i:0`r`n"
+          $rdpConfig += "gatewaybrokeringtype:i:0`r`n"
+          $rdpConfig += "use redirection server name:i:0`r`n"
+          $rdpConfig += "rdgiskdcproxy:i:0`r`n"
+          $rdpConfig += "kdcproxyname:s:`r`n"
           
           $rdpConfig | Out-File -FilePath "$env:TEMP\mobile-optimized.rdp" -Encoding ASCII
           
-          Write-Host "✅ RDP config created at: $env:TEMP\mobile-optimized.rdp" -ForegroundColor Green
+          Write-Host "✅ RDP config created!" -ForegroundColor Green
           Write-Host "│ Resolution: 1024x768" -ForegroundColor Cyan
           Write-Host "│ Color Depth: 16-bit" -ForegroundColor Cyan
           Write-Host "│ Compression: Enabled" -ForegroundColor Cyan
